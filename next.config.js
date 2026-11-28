@@ -17,6 +17,7 @@ const nextConfig = {
       { from: '/work/visibilityos-audit', to: '/work' },
       { from: '/work/dacha-tv', to: '/work' },
       { from: '/work/appointment-booking-automation', to: '/work/portfolio-enquiry-intake' },
+      { from: '/work/hotel-natsionalny', to: '/work/hotel-natsionalny-wordpress' },
     ];
 
     return ['', '/ua', '/ru'].flatMap((prefix) =>
