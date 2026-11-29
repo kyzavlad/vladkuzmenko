@@ -85,7 +85,7 @@ function PortfolioRequest({
   project?: string;
   section: string;
   title?: string;
-  children: React.ReactNode;
+  children: React.ReactElement;
   className?: string;
 }) {
   const ui = PORTFOLIO_UI[locale];
