@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactElement } from "react";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
+  DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -52,7 +53,7 @@ interface RequestDialogProps {
   helpRequired?: boolean;
   /** Extra hidden context sent with the lead (e.g. product, project, offer). */
   context?: Record<string, string | number>;
-  children: ReactNode;
+  children: ReactElement;
   className?: string;
 }
 
@@ -78,6 +79,7 @@ export function RequestDialog({
 }: RequestDialogProps) {
   const { lang, t } = useI18n();
   const f = t.form;
+  const formId = useId();
   const flexibleContact = compact && allowEmailOnly && !fields;
 
   const effectiveFields: RequestField[] =
@@ -172,8 +174,8 @@ export function RequestDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <div onClick={() => setOpen(true)} className={cn("cursor-pointer", className)}>
-        {children}
+      <div className={cn("cursor-pointer", className)}>
+        <DialogTrigger asChild>{children}</DialogTrigger>
       </div>
 
       <DialogContent className="bg-black text-white border-amber-400/20 p-0 max-w-[560px] max-h-[90vh] overflow-y-auto">
@@ -202,12 +204,13 @@ export function RequestDialog({
               {flexibleContact && <p className="text-sm text-gray-400">{f.contactEither}</p>}
               {effectiveFields.map((field) => (
                 <div key={field.id} className="space-y-1.5">
-                  <label className="text-sm font-medium text-gray-200">
+                  <label htmlFor={`${formId}-${field.id}`} className="text-sm font-medium text-gray-200">
                     {field.label}
                     {field.required && <span className="text-amber-400 ml-1">*</span>}
                   </label>
                   {field.type === "textarea" ? (
                     <Textarea
+                      id={`${formId}-${field.id}`}
                       value={data[field.id] || ""}
                       placeholder={field.placeholder}
                       onChange={(e) => set(field.id, e.target.value)}
@@ -215,6 +218,7 @@ export function RequestDialog({
                     />
                   ) : field.type === "select" ? (
                     <select
+                      id={`${formId}-${field.id}`}
                       value={data[field.id] || ""}
                       onChange={(e) => set(field.id, e.target.value)}
                       className="w-full rounded-md bg-white/5 border border-white/10 px-3 py-2 text-sm text-white"
@@ -230,6 +234,7 @@ export function RequestDialog({
                     </select>
                   ) : (
                     <Input
+                      id={`${formId}-${field.id}`}
                       type={field.type || "text"}
                       value={data[field.id] || ""}
                       placeholder={field.placeholder}
