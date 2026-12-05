@@ -20,6 +20,7 @@ const COPY: Record<Lang, {
   lanes: { title: string; text: string }[];
   network: string;
   channels: Record<ChannelKey, string>;
+  whips: { text: string; action: string };
 }> = {
   en: {
     eyebrow: "Vlad Kuzmenko",
@@ -33,6 +34,10 @@ const COPY: Record<Lang, {
       { title: "Perspective & environment", text: "Technology, machines, travel and ideas that sharpen judgment and widen the context behind decisions." },
     ],
     network: "Follow the part of the work and life that helps you move",
+    whips: {
+      text: "Cars, bikes and off-road rides. Follow the clips and what happens behind the camera.",
+      action: "Join the Telegram channel",
+    },
     channels: {
       youtube: "Long-form ideas, projects, decisions and the thinking behind the work.",
       instagram: "Daily life, training, machines and selected project moments.",
@@ -53,6 +58,10 @@ const COPY: Record<Lang, {
       { title: "Середовище і перспектива", text: "Технології, машини, подорожі та ідеї, які загострюють судження й розширюють контекст рішень." },
     ],
     network: "Оберіть ту частину роботи й життя, яка допомагає рухатися вам",
+    whips: {
+      text: "Авто, мотоцикли й поїздки бездоріжжям. Дивіться ролики й те, що лишилось за кадром.",
+      action: "Приєднатися до каналу в Telegram",
+    },
     channels: {
       youtube: "Довгі відео про ідеї, проєкти, рішення та логіку роботи.",
       instagram: "Повсякденне життя, тренування, машини й вибрані моменти з проєктів.",
@@ -73,6 +82,10 @@ const COPY: Record<Lang, {
       { title: "Среда и перспектива", text: "Технологии, машины, путешествия и идеи, которые обостряют суждение и расширяют контекст решений." },
     ],
     network: "Выберите ту часть работы и жизни, которая помогает двигаться вам",
+    whips: {
+      text: "Авто, мотоциклы и поездки по бездорожью. Смотрите ролики и то, что осталось за кадром.",
+      action: "Подписаться на канал в Telegram",
+    },
     channels: {
       youtube: "Длинные видео про идеи, проекты, решения и логику работы.",
       instagram: "Повседневная жизнь, тренировки, машины и выбранные моменты из проектов.",
@@ -159,6 +172,28 @@ export function PersonalBrandFinal() {
             </div>
           </motion.div>
         </div>
+        <section
+          id="whips"
+          aria-labelledby="whips-title"
+          className="mx-auto mt-10 flex max-w-6xl scroll-mt-24 flex-col items-start gap-5 rounded-[28px] border border-amber-300/15 bg-amber-300/[.04] p-5 sm:p-7 md:flex-row md:items-center md:justify-between"
+        >
+          <div>
+            <h2 id="whips-title" className="text-xl font-semibold text-zinc-100">
+              Vlad Kuzmenko Whips
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-zinc-300">{x.whips.text}</p>
+          </div>
+          <a
+            href={SITE.socials.telegramWhips}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => track("social_outbound", { platform: "telegram", source: "whips" })}
+            className="inline-flex max-w-full items-center gap-2 rounded-full bg-amber-200 px-4 py-3 text-sm font-semibold text-zinc-950 transition-colors hover:bg-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-200 md:shrink-0"
+          >
+            <Send aria-hidden="true" className="h-4 w-4 shrink-0" />
+            {x.whips.action}
+          </a>
+        </section>
       </div>
     </section>
   );
