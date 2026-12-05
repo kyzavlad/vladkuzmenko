@@ -16,6 +16,7 @@ import {
 } from "@/lib/portfolio";
 import { CURATED_PORTFOLIO } from "@/lib/portfolio-curated";
 import { PortfolioProjectGrid } from "@/components/ui/portfolio-project-grid";
+import { VideoEditingPortfolio } from "@/components/ui/video-editing-portfolio";
 
 type Locale = "en" | "ua" | "ru";
 type Filter = "all" | Category;
@@ -27,6 +28,7 @@ const COPY = {
       "Explore SaaS platforms, web products and mobile apps through their interfaces, workflows and full-stack implementations.",
     discuss: "Discuss my project",
     browse: "Browse projects",
+    videoEditing: "Video editing samples",
     all: "All work",
     ctaTitle: "Have a product or process you want to improve?",
     ctaBody:
@@ -39,6 +41,7 @@ const COPY = {
       "SaaS-платформи, вебсервіси й мобільні застосунки. У кейсах показано інтерфейси, робочі сценарії та приклади full-stack розробки.",
     discuss: "Обговорити мій проєкт",
     browse: "Переглянути проєкти",
+    videoEditing: "Приклади відеомонтажу",
     all: "Усі роботи",
     ctaTitle: "Є продукт або процес, який хочете покращити?",
     ctaBody:
@@ -51,6 +54,7 @@ const COPY = {
       "SaaS-платформы, веб-сервисы и мобильные приложения. В кейсах показаны интерфейсы, рабочие сценарии и примеры full-stack разработки.",
     discuss: "Обсудить мой проект",
     browse: "Посмотреть проекты",
+    videoEditing: "Примеры видеомонтажа",
     all: "Все работы",
     ctaTitle: "Есть продукт или процесс, который хотите улучшить?",
     ctaBody:
@@ -109,6 +113,12 @@ export function PortfolioShowcasePage() {
                   <ArrowDown className="ml-2 h-4 w-4" />
                 </Button>
               </a>
+              <a
+                href="#video-editing"
+                className="inline-flex min-h-12 items-center px-1 text-sm font-medium text-amber-100 hover:underline sm:px-3"
+              >
+                {x.videoEditing}
+              </a>
             </div>
           </div>
         </section>
@@ -158,6 +168,8 @@ export function PortfolioShowcasePage() {
             <PortfolioProjectGrid projects={filtered} lang={locale} featured={filter === "all"} />
           </div>
         </section>
+
+        <VideoEditingPortfolio locale={locale} route={route} />
 
         <section className="border-t border-white/[.07] py-14 sm:py-20">
           <div className="container mx-auto max-w-5xl px-4">
