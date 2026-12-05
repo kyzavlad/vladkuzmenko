@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
 import { ArrowUpRight, Dumbbell, Instagram, Laptop2, Send, Sparkles, Youtube } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { SITE } from "@/lib/site";
@@ -20,7 +21,7 @@ const COPY: Record<Lang, {
   lanes: { title: string; text: string }[];
   network: string;
   channels: Record<ChannelKey, string>;
-  whips: { text: string; action: string };
+  whips: { text: string; action: string; clips: string };
 }> = {
   en: {
     eyebrow: "Vlad Kuzmenko",
@@ -35,8 +36,9 @@ const COPY: Record<Lang, {
     ],
     network: "Follow the part of the work and life that helps you move",
     whips: {
-      text: "Cars, bikes and off-road rides. Follow the clips and what happens behind the camera.",
+      text: "Short edits with cars, bikes and ATVs, on the road and off it.",
       action: "Join the Telegram channel",
+      clips: "Watch Whips clips",
     },
     channels: {
       youtube: "Long-form ideas, projects, decisions and the thinking behind the work.",
@@ -59,8 +61,9 @@ const COPY: Record<Lang, {
     ],
     network: "Оберіть ту частину роботи й життя, яка допомагає рухатися вам",
     whips: {
-      text: "Авто, мотоцикли й поїздки бездоріжжям. Дивіться ролики й те, що лишилось за кадром.",
+      text: "Короткі відео з авто, мотоциклами й квадроциклами на дорозі та бездоріжжі.",
       action: "Приєднатися до каналу в Telegram",
+      clips: "Дивитися ролики Whips",
     },
     channels: {
       youtube: "Довгі відео про ідеї, проєкти, рішення та логіку роботи.",
@@ -83,8 +86,9 @@ const COPY: Record<Lang, {
     ],
     network: "Выберите ту часть работы и жизни, которая помогает двигаться вам",
     whips: {
-      text: "Авто, мотоциклы и поездки по бездорожью. Смотрите ролики и то, что осталось за кадром.",
+      text: "Короткие ролики с авто, мотоциклами и квадроциклами на дороге и вне её.",
       action: "Подписаться на канал в Telegram",
+      clips: "Смотреть ролики Whips",
     },
     channels: {
       youtube: "Длинные видео про идеи, проекты, решения и логику работы.",
@@ -182,9 +186,13 @@ export function PersonalBrandFinal() {
               Vlad Kuzmenko Whips
             </h2>
             <p className="mt-2 text-sm leading-6 text-zinc-300">{x.whips.text}</p>
+            <Link href="/whips" className="mt-2 inline-flex items-center gap-1 text-sm text-amber-200 hover:underline">
+              {x.whips.clips}
+              <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+            </Link>
           </div>
           <a
-            href={SITE.socials.telegramWhips}
+            href={SITE.socials.telegramWhipsWebsite}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => track("social_outbound", { platform: "telegram", source: "whips" })}

@@ -31,5 +31,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       });
     }
   }
+  entries.push({ url: `${baseUrl}/whips`, lastModified, changeFrequency: "weekly", priority: 0.7 });
   return entries;
 }

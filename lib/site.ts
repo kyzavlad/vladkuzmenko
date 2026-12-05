@@ -23,7 +23,7 @@ export const SITE = {
     youtube: "https://www.youtube.com/@VladKuzmenkoSpeech",
     x: "https://x.com/vladkuzmenkosxy",
     telegram: "https://t.me/VladKuzmenkoSXY",
-    telegramWhips: "https://t.me/VladKuzmenkoWhips",
+    telegramWhipsWebsite: "https://t.me/+8mNHxZW4Pa41Y2Q6",
     tiktok: "https://www.tiktok.com/@vladkuzmenkosxy",
     whatsapp: "https://wa.me/380951444853",
   },
