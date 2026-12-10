@@ -15,7 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { track } from "@/lib/analytics";
 import { getDict, type Lang } from "@/lib/i18n";
-import { SITE, submitLead } from "@/lib/site";
+import { SITE, createLeadSubmitter } from "@/lib/site";
 
 type PendingBooking = {
   href: string;
@@ -82,6 +82,7 @@ export function CalLeadGate() {
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState<PendingBooking | null>(null);
   const [data, setData] = useState(EMPTY_FORM);
+  const [sendLead] = useState(createLeadSubmitter);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(false);
 
@@ -149,7 +150,7 @@ export function CalLeadGate() {
     setSubmitting(true);
     setError(false);
 
-    const ok = await submitLead({
+    const ok = await sendLead({
       intent: "call_booking_request",
       language: lang,
       buttonLabel: pending.buttonLabel,
