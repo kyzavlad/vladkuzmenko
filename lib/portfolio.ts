@@ -149,6 +149,7 @@ export interface PortfolioCard {
   caseSlug?: string;
   /** Public "View live project" URL — only for genuinely live public projects. */
   liveUrl?: string;
+  additionalLiveLink?: Record<Lang, { href: string; label: string }>;
   /** Screenshot paths (empty when no real asset exists yet). */
   shots: string[];
   /** Real audio proof, where one exists (Ikorka voice demo). */
@@ -518,6 +519,20 @@ export const PORTFOLIO: PortfolioCard[] = [
     },
     caseSlug: "hotel-natsionalny-wordpress",
     liveUrl: "https://nationalhotel.com.ua/en/prime-studio-beauty-salon/",
+    additionalLiveLink: {
+      en: {
+        href: "https://nationalhotel.com.ua/en/events/meeting-room-302/",
+        label: "View the meeting-room enquiry form",
+      },
+      ua: {
+        href: "https://nationalhotel.com.ua/events/meeting-room-302/",
+        label: "Переглянути форму запиту щодо переговорної кімнати",
+      },
+      ru: {
+        href: "https://nationalhotel.com.ua/en/events/meeting-room-302/",
+        label: "Посмотреть форму заявки на переговорную (на английском)",
+      },
+    },
     shots: [
       "/case-studies/hotel-natsionalny-wordpress/article-en.webp",
       "/case-studies/hotel-natsionalny-wordpress/article-uk-mobile.webp",
