@@ -470,6 +470,17 @@ export function PortfolioShowcaseCasePage({ slug }: { slug: string }) {
                     <ExternalLink className="ml-2 h-3.5 w-3.5" />
                   </a>
                 )}
+                {p.additionalLiveLink && (
+                  <a
+                    href={p.additionalLiveLink[locale].href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 flex w-fit items-center gap-2 text-sm font-semibold text-amber-300"
+                  >
+                    {p.additionalLiveLink[locale].label}
+                    <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                  </a>
+                )}
               </div>
             </div>
 
