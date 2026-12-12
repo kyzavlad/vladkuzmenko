@@ -294,6 +294,7 @@ const en = {
   footer: {
     newsletterTitle: "Stay in the loop",
     newsletterDesc: "Occasional updates on builds, products and drops. No spam.",
+    subscribeError: "We couldn’t confirm your subscription. Please try again.",
     subscribed: "You're subscribed.", emailPh: "Enter your email",
     exploreTitle: "Explore",
     explore: ["Home", "Growth Systems", "Work", "Products", "VisibilityOS", "AI Systems for Business", "Warriors Team", "Drop", "About"],
@@ -590,6 +591,7 @@ const ua: Dict = {
   footer: {
     newsletterTitle: "Залишайтесь на зв'язку",
     newsletterDesc: "Іноді апдейти про білди, продукти й дропи. Без спаму.",
+    subscribeError: "Не вдалося підтвердити підписку. Спробуйте ще раз.",
     subscribed: "Ви підписані.", emailPh: "Введіть ваш email",
     exploreTitle: "Розділи",
     explore: ["Головна", "Послуги", "Роботи", "Продукти", "VisibilityOS", "AI-системи для бізнесу", "Warriors Team", "Drop", "Про мене"],
@@ -884,6 +886,7 @@ const ru: Dict = {
   footer: {
     newsletterTitle: "Оставайтесь на связи",
     newsletterDesc: "Иногда апдейты о сборках, продуктах и дропах. Без спама.",
+    subscribeError: "Не удалось подтвердить подписку. Попробуйте ещё раз.",
     subscribed: "Вы подписаны.", emailPh: "Введите ваш email",
     exploreTitle: "Разделы",
     explore: ["Главная", "Услуги", "Работы", "Продукты", "VisibilityOS", "AI-системы для бизнеса", "Warriors Team", "Drop", "Обо мне"],

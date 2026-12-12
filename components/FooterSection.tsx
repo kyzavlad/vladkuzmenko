@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Instagram, Send, Youtube, MessageCircle, Loader2, Check, Mail } from "lucide-react";
-import { SITE, submitLead } from "@/lib/site";
+import { SITE, createLeadSubmitter } from "@/lib/site";
 import { useI18n } from "@/components/i18n-provider";
 import { langHref, type Lang } from "@/lib/i18n";
 import { TikTokIcon, XIcon } from "@/components/ui/social-icons";
@@ -34,7 +34,8 @@ export function FooterSection() {
   const pageHref = (slug: string) => (base === "/" ? `/${slug}` : `${base}/${slug}`);
   const hashHref = (id: string) => `${base === "/" ? "/" : base}#${id}`;
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [sendLead] = useState(createLeadSubmitter);
 
   const nav = [
     [x.growth, pageHref("growth-systems")],
@@ -44,10 +45,16 @@ export function FooterSection() {
 
   const subscribe = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!email.trim() || status === "sending") return;
+    const address = email.trim();
+    if (!address || status === "sending") return;
     setStatus("sending");
-    const ok = await submitLead({ intent: "newsletter_signup", language: lang, buttonLabel: "Footer - Newsletter", email });
-    setStatus(ok ? "done" : "idle");
+    const ok = await sendLead({
+      intent: "newsletter_signup",
+      language: lang,
+      buttonLabel: "Footer - Newsletter",
+      email: address,
+    });
+    setStatus(ok ? "done" : "error");
     if (ok) setEmail("");
   };
 
@@ -86,13 +93,27 @@ export function FooterSection() {
               <h3 className="text-lg font-semibold text-zinc-100">{f.newsletterTitle}</h3>
               <p className="mt-2 max-w-md text-sm leading-7 text-zinc-500">{f.newsletterDesc}</p>
               {status === "done" ? (
-                <p className="mt-5 flex items-center gap-2 text-sm text-amber-300"><Check className="h-4 w-4" />{f.subscribed}</p>
+                <p role="status" className="mt-5 flex items-center gap-2 text-sm text-amber-300"><Check className="h-4 w-4" />{f.subscribed}</p>
               ) : (
                 <form className="relative mt-5 flex max-w-md" onSubmit={subscribe}>
-                  <Input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder={f.emailPh} className="h-12 rounded-xl bg-white/[.035] pr-12 text-white placeholder:text-zinc-600" />
+                  <Input
+                    type="email"
+                    autoComplete="email"
+                    aria-label={f.emailPh}
+                    required
+                    readOnly={status === "sending"}
+                    value={email}
+                    onChange={(event) => {
+                      setEmail(event.target.value);
+                      if (status === "error") setStatus("idle");
+                    }}
+                    placeholder={f.emailPh}
+                    className="h-12 rounded-xl bg-white/[.035] pr-12 text-white placeholder:text-zinc-600"
+                  />
                   <Button type="submit" size="icon" variant="ghost" disabled={status === "sending"} className="absolute right-1.5 top-1/2 h-9 w-9 -translate-y-1/2 rounded-lg text-zinc-500 hover:bg-white/[.05] hover:text-amber-300">{status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}<span className="sr-only">{f.newsletterTitle}</span></Button>
                 </form>
               )}
+              {status === "error" && <p role="alert" className="mt-2 text-sm text-red-200">{f.subscribeError}</p>}
               <a href={`mailto:${SITE.email}`} className="mt-5 inline-flex items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-amber-300"><Mail className="h-4 w-4" /> {SITE.email}</a>
             </div>
           </div>
