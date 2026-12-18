@@ -1987,12 +1987,9 @@ export const PORTFOLIO: PortfolioCard[] = [
   },
   {
     key: "leather-clinic",
-    statusLabel: { en: "Live client website", ua: "Живий клієнтський сайт", ru: "Живой клиентский сайт" },
+    statusLabel: { en: "Delivered client website", ua: "Виконаний клієнтський сайт", ru: "Выполненный клиентский сайт" },
     category: "websites",
     status: "real_client",
-    // Public URL supplied by the project owner (portfolio-source/LIVE_PROJECTS.md).
-    // No screenshots or verified scope exist yet, so this stays a card, not a case study.
-    liveUrl: "https://leatherclinic.org/",
     shots: [],
     content: {
       en: {
@@ -2002,7 +1999,7 @@ export const PORTFOLIO: PortfolioCard[] = [
         problem: "A specialist local service needed a clean, premium site that turns visitors into enquiries.",
         built: "A premium website for a specialist service, structured to convert visitors into enquiries.",
         result:
-          "A published website for a specialist local service, structured so that a visitor understands the work and has one clear way to send an enquiry. The site is live within the delivered scope.",
+          "The delivered website explains the specialist service and gives visitors one clear way to send an enquiry.",
         capabilities: ["Business website", "Enquiry conversion"],
       },
       ua: {
@@ -2012,7 +2009,7 @@ export const PORTFOLIO: PortfolioCard[] = [
         problem: "Спеціалізованому локальному сервісу потрібен був чистий преміальний сайт, що перетворює відвідувачів на запити.",
         built: "Преміальний сайт для спеціалізованого сервісу, побудований, щоб перетворювати відвідувачів на запити.",
         result:
-          "Опублікований сайт для локального спеціалізованого сервісу, побудований так, щоб відвідувач зрозумів роботу й мав один зрозумілий шлях залишити запит. Сайт живий у межах зданого обсягу.",
+          "На виконаному сайті описано послуги ремонту та показано, як залишити запит.",
         capabilities: ["Бізнес-сайт", "Конверсія в запити"],
       },
       ru: {
@@ -2022,7 +2019,7 @@ export const PORTFOLIO: PortfolioCard[] = [
         problem: "Специализированному локальному сервису нужен был чистый премиальный сайт, превращающий посетителей в запросы.",
         built: "Премиальный сайт для специализированного сервиса, построенный, чтобы превращать посетителей в запросы.",
         result:
-          "Опубликованный сайт для локального специализированного сервиса, построенный так, чтобы посетитель понял работу и имел один понятный путь оставить запрос. Сайт живой в рамках сданного объёма.",
+          "На готовом сайте описаны услуги ремонта и показано, как оставить заявку.",
         capabilities: ["Бизнес-сайт", "Конверсия в запросы"],
       },
     },
