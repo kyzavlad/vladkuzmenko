@@ -177,7 +177,7 @@ const datingStory = local<ShowcaseStory>(
 const leatherContent: Record<Lang, CardContent> = {
   en: {
     name: "Leather Clinic Myrtle Beach",
-    type: "Live local-service website · Lead generation",
+    type: "Furniture repair website · Enquiries",
     outcome:
       "A visitor lands on one clear service promise, immediately sees the local coverage and can move straight to a request or phone call.",
     problem:
@@ -187,7 +187,7 @@ const leatherContent: Record<Lang, CardContent> = {
     value:
       "The interface removes navigation friction from the highest-intent journey: understand the offer, confirm the service area, then contact the business.",
     result:
-      "A live client website is available publicly and the current hero is shown here as direct proof of the delivered interface. No unsupported lead-volume or conversion uplift is claimed.",
+      "The homepage shows the repair services, the service area and how to get in touch.",
     capabilities: [
       "Local-service positioning",
       "Conversion landing",
@@ -196,11 +196,11 @@ const leatherContent: Record<Lang, CardContent> = {
       "Responsive UI",
       "Service architecture",
     ],
-    caption: "Leather Clinic Myrtle Beach — live website hero",
+    caption: "Leather Clinic Myrtle Beach homepage",
   },
   ua: {
     name: "Leather Clinic Myrtle Beach",
-    type: "Живий сайт локального сервісу · Lead generation",
+    type: "Сайт ремонту меблів · Заявки",
     outcome:
       "Відвідувач одразу бачить одну зрозумілу пропозицію, географію роботи й може перейти прямо до заявки або дзвінка.",
     problem:
@@ -210,7 +210,7 @@ const leatherContent: Record<Lang, CardContent> = {
     value:
       "Інтерфейс прибирає зайве тертя з найціннішого маршруту: зрозуміти послугу, підтвердити зону роботи й зв’язатися з бізнесом.",
     result:
-      "Живий клієнтський сайт доступний публічно, а поточний hero показаний тут як прямий доказ виконаного інтерфейсу. Непідтверджені цифри лідів або приросту конверсії не заявляються.",
+      "На головній сторінці показано послуги ремонту, зону роботи та способи зв’язку.",
     capabilities: [
       "Локальне позиціонування",
       "Конверсійний лендинг",
@@ -219,11 +219,11 @@ const leatherContent: Record<Lang, CardContent> = {
       "Responsive UI",
       "Структура послуг",
     ],
-    caption: "Leather Clinic Myrtle Beach — hero живого сайту",
+    caption: "Перший екран сайту Leather Clinic Myrtle Beach",
   },
   ru: {
     name: "Leather Clinic Myrtle Beach",
-    type: "Живой сайт локального сервиса · Lead generation",
+    type: "Сайт ремонта мебели · Заявки",
     outcome:
       "Посетитель сразу видит одно понятное предложение, географию работы и может перейти прямо к заявке или звонку.",
     problem:
@@ -233,7 +233,7 @@ const leatherContent: Record<Lang, CardContent> = {
     value:
       "Интерфейс убирает лишнее трение из самого ценного маршрута: понять услугу, подтвердить зону работы и связаться с бизнесом.",
     result:
-      "Живой клиентский сайт доступен публично, а текущий hero показан здесь как прямое доказательство выполненного интерфейса. Неподтверждённые цифры лидов или роста конверсии не заявляются.",
+      "На главной странице показаны услуги ремонта, зона работы и способы связи.",
     capabilities: [
       "Локальное позиционирование",
       "Конверсионный лендинг",
@@ -242,7 +242,7 @@ const leatherContent: Record<Lang, CardContent> = {
       "Responsive UI",
       "Структура услуг",
     ],
-    caption: "Leather Clinic Myrtle Beach — hero живого сайта",
+    caption: "Первый экран сайта Leather Clinic Myrtle Beach",
   },
 };
 
@@ -257,8 +257,8 @@ const leatherStory = local<ShowcaseStory>(
       "Confirm the repair types and local service area.",
       "Choose Request Now or Call Us without searching for the next step.",
     ],
-    evidence: "Public live website plus the current live hero screenshot.",
-    resultNote: "The verified result is the delivered live website. Lead and conversion metrics are not claimed without source data.",
+    evidence: "Screenshot of the delivered homepage.",
+    resultNote: "The homepage gives visitors two ways to get in touch: a request form or a phone call.",
   },
   {
     context: "Мобільний локальний сервіс спеціалізованого ремонту шкіряних меблів у районі Myrtle Beach.",
@@ -270,8 +270,8 @@ const leatherStory = local<ShowcaseStory>(
       "Підтвердити типи ремонту та локальну зону обслуговування.",
       "Обрати Request Now або Call Us без пошуку наступного кроку.",
     ],
-    evidence: "Публічний живий сайт і актуальний скриншот його hero.",
-    resultNote: "Підтверджений результат — виконаний живий сайт. Метрики лідів і конверсії без джерела не заявляються.",
+    evidence: "Скриншот першого екрана готового сайту.",
+    resultNote: "З головної сторінки можна було надіслати запит або зателефонувати.",
   },
   {
     context: "Мобильный локальный сервис специализированного ремонта кожаной мебели в районе Myrtle Beach.",
@@ -283,8 +283,8 @@ const leatherStory = local<ShowcaseStory>(
       "Подтвердить виды ремонта и локальную зону обслуживания.",
       "Выбрать Request Now или Call Us без поиска следующего шага.",
     ],
-    evidence: "Публичный живой сайт и актуальный скриншот его hero.",
-    resultNote: "Подтверждённый результат — выполненный живой сайт. Метрики лидов и конверсии без источника не заявляются.",
+    evidence: "Скриншот первого экрана готового сайта.",
+    resultNote: "С главной страницы можно было оставить заявку или позвонить.",
   },
 );
 
